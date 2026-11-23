@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Code Generator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f1117;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            flex: 1;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: #f0f6fc;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: #58a6ff;
+        }
+
+        .search-input::placeholder {
+            color: #6e7681;
+        }
+
+        .generate-btn {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .generate-btn:hover {
+            background-color: #30363d;
+            color: #f0f6fc;
+            border-color: #8b949e;
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-msg {
+            display: none;
+            font-size: 14px;
+            color: #8b949e;
+            margin-bottom: 16px;
+            padding-left: 2px;
+        }
+
+        .status-msg.error {
+            color: #f85149;
+        }
+
+        .code-wrapper {
+            display: none;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 8px 12px;
+            background-color: #0d1117;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .copy-btn {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .copy-btn:hover {
+            background-color: #30363d;
+            color: #f0f6fc;
+        }
+
+        .copy-btn.copied {
+            background-color: #238636;
+            border-color: #2ea043;
+            color: #ffffff;
+        }
+
+        pre {
+            padding: 16px;
+            overflow-x: auto;
+            margin: 0;
+            background-color: #161b22;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #e6edf3;
+            white-space: pre;
+            tab-size: 4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="search-wrapper">
+        <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search or describe PHP program (e.g. GET student name age, file upload, admission form)..."
+            autofocus
+        >
+        <button id="generateBtn" class="generate-btn">Generate</button>
+    </div>
+
+    <div id="statusMsg" class="status-msg">Generating code...</div>
+
+    <div id="codeWrapper" class="code-wrapper">
+        <div class="code-header">
+            <button id="copyBtn" class="copy-btn">Copy</button>
+        </div>
+        <pre><code id="codeOutput"></code></pre>
+    </div>
+</div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const codeWrapper = document.getElementById('codeWrapper');
+    const codeOutput = document.getElementById('codeOutput');
+    const copyBtn = document.getElementById('copyBtn');
+
+    // Local programs cache for instant exam & practical questions
+    const examQuestions = {
+        // PDF 1 - Core 7 Practicals
+        "p1": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+    <form method="GET" action="">
+        Name: <input type="text" name="name" required><br><br>
+        Age: <input type="number" name="age" required><br><br>
+        <input type="submit" name="submit" value="Submit">
+    </form>
+
+    <?php
+    if (isset($_GET['submit'])) {
+        $name = htmlspecialchars($_GET['name']);
+        $age = htmlspecialchars($_GET['age']);
+
+        echo "<h3>Output:</h3>";
+        echo "Name: " . $name . "<br>";
+        echo "Age: " . $age;
+    }
+    ?>
+</body>
+</html>`,
+
+        "p2": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information</title>
+</head>
+<body>
+    <form method="POST" action="">
+        Name: <input type="text" name="name" required><br><br>
+        Email: <input type="email" name="email" required><br><br>
+        Course: <input type="text" name="course" required><br><br>
+        <input type="submit" name="submit" value="Submit">
+    </form>
+
+    <?php
+    if (isset($_POST['submit'])) {
+        $name = htmlspecialchars($_POST['name']);
+        $email = htmlspecialchars($_POST['email']);
+        $course = htmlspecialchars($_POST['course']);
+
+        echo "<h3>Submitted Information:</h3>";
+        echo "Name: " . $name . "<br>";
+        echo "Email: " . $email . "<br>";
+        echo "Course: " . $course;
+    }
+    ?>
+</body>
+</html>`,
+
+        "p3": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+    <form method="POST" action="">
+        Name: <input type="text" name="name" required><br><br>
+        Email: <input type="email" name="email" required><br><br>
+        Mobile Number: <input type="text" name="mobile" required><br><br>
+        Gender: 
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female<br><br>
+        Course: <input type="text" name="course" required><br><br>
+        <input type="submit" name="submit" value="Register">
+    </form>
+
+    <?php
+    if (isset($_POST['submit'])) {
+        $name = htmlspecialchars($_POST['name']);
+        $email = htmlspecialchars($_POST['email']);
+        $mobile = htmlspecialchars($_POST['mobile']);
+        $gender = htmlspecialchars($_POST['gender']);
+        $course = htmlspecialchars($_POST['course']);
+
+        echo "<h3>Registration Details:</h3>";
+        echo "Name: " . $name . "<br>";
+        echo "Email: " . $email . "<br>";
+        echo "Mobile: " . $mobile . "<br>";
+        echo "Gender: " . $gender . "<br>";
+        echo "Course: " . $course;
+    }
+    ?>
+</body>
+</html>`,
+
+        "p4": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Student</title>
+</head>
+<body>
+    <form method="GET" action="">
+        Student Name: <input type="text" name="student_name" required>
+        <input type="submit" name="search" value="Search">
+    </form>
+
+    <?php
+    if (isset($_GET['search'])) {
+        $searchName = trim($_GET['student_name']);
+        $students = array("Darshan", "Aman", "Rohan", "Priya", "Neha");
+
+        $found = false;
+        foreach ($students as $student) {
+            if (strcasecmp($student, $searchName) === 0) {
+                $found = true;
+                break;
+            }
+        }
+
+        echo "<h3>Search Result:</h3>";
+        if ($found) {
+            echo "Student found";
+        } else {
+            echo "Student not found";
+        }
+    }
+    ?>
+</body>
+</html>`,
+
+        "p5": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Marksheet</title>
+</head>
+<body>
+    <form method="POST" action="">
+        Student Name: <input type="text" name="name" required><br><br>
+        Subject 1: <input type="number" name="m1" min="0" max="100" required><br><br>
+        Subject 2: <input type="number" name="m2" min="0" max="100" required><br><br>
+        Subject 3: <input type="number" name="m3" min="0" max="100" required><br><br>
+        Subject 4: <input type="number" name="m4" min="0" max="100" required><br><br>
+        Subject 5: <input type="number" name="m5" min="0" max="100" required><br><br>
+        <input type="submit" name="calculate" value="Calculate">
+    </form>
+
+    <?php
+    if (isset($_POST['calculate'])) {
+        $name = htmlspecialchars($_POST['name']);
+        $m1 = $_POST['m1'];
+        $m2 = $_POST['m2'];
+        $m3 = $_POST['m3'];
+        $m4 = $_POST['m4'];
+        $m5 = $_POST['m5'];
+
+        $total = $m1 + $m2 + $m3 + $m4 + $m5;
+        $percentage = $total / 5;
+
+        if ($percentage >= 90) {
+            $grade = "A+";
+        } elseif ($percentage >= 75) {
+            $grade = "A";
+        } elseif ($percentage >= 60) {
+            $grade = "B";
+        } elseif ($percentage >= 50) {
+            $grade = "C";
+        } elseif ($percentage >= 35) {
+            $grade = "D";
+        } else {
+            $grade = "F";
+        }
+
+        echo "<h3>Result:</h3>";
+        echo "Student Name: " . $name . "<br>";
+        echo "Total Marks: " . $total . " / 500<br>";
+        echo "Percentage: " . $percentage . "%<br>";
+        echo "Grade: " . $grade;
+    }
+    ?>
+</body>
+</html>`,
+
+        "p6": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+</head>
+<body>
+    <form method="POST" action="">
+        Name: <input type="text" name="name" required><br><br>
+        Email: <input type="email" name="email" required><br><br>
+        Rating: 
+        <select name="rating" required>
+            <option value="5">5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+        </select><br><br>
+        Comments:<br>
+        <textarea name="comments" rows="4" cols="30" required></textarea><br><br>
+        <input type="submit" name="submit" value="Submit Feedback">
+    </form>
+
+    <?php
+    if (isset($_POST['submit'])) {
+        $name = htmlspecialchars($_POST['name']);
+        $email = htmlspecialchars($_POST['email']);
+        $rating = htmlspecialchars($_POST['rating']);
+        $comments = nl2br(htmlspecialchars($_POST['comments']));
+
+        echo "<h3>Submitted Feedback:</h3>";
+        echo "Name: " . $name . "<br>";
+        echo "Email: " . $email . "<br>";
+        echo "Rating: " . $rating . "<br>";
+        echo "Comments: " . $comments;
+    }
+    ?>
+</body>
+</html>`,
+
+        "p7": `<!DOCTYPE html>
+<html>
+<head>
+    <title>Admission Form</title>
+</head>
+<body>
+    <form method="POST" action="">
+        Student Name: <input type="text" name="name" required><br><br>
+        Date of Birth: <input type="date" name="dob" required><br><br>
+        Gender: 
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female<br><br>
+        Address:<br>
+        <textarea name="address" rows="3" cols="30" required></textarea><br><br>
+        Course: <input type="text" name="course" required><br><br>
+        Mobile Number: <input type="text" name="mobile" required><br><br>
+        <input type="submit" name="submit" value="Submit Admission">
+    </form>
+
+    <?php
+    if (isset($_POST['submit'])) {
+        $name = htmlspecialchars($_POST['name']);
+        $dob = htmlspecialchars($_POST['dob']);
+        $gender = htmlspecialchars($_POST['gender']);
+        $address = nl2br(htmlspecialchars($_POST['address']));
+        $course = htmlspecialchars($_POST['course']);
+        $mobile = htmlspecialchars($_POST['mobile']);
+
+        echo "<h3>Submitted Admission Details:</h3>";
+        echo "Name: " . $name . "<br>";
+        echo "DOB: " . $dob . "<br>";
+        echo "Gender: " . $gender . "<br>";
+        echo "Address: " . $address . "<br>";
+        echo "Course: " . $course . "<br>";
+        echo "Mobile Number: " . $mobile;
+    }
+    ?>
+</body>
+</html>`,
+
+        // PDF 2 - Theory & Viva Practical Topics
+        "variables_scope": `<?php
+$globalVar = 50;
+
+function testLocalScope() {
+    $localVar = 10;
+    echo "Local variable inside function: " . $localVar . "<br>";
+}
+
+function testGlobalScope() {
+    global $globalVar;
+    echo "Global variable inside function: " . $globalVar . "<br>";
+}
+
+function testStaticScope() {
+    static $count = 0;
+    $count++;
+    echo "Static count: " . $count . "<br>";
+}
+
+testLocalScope();
+testGlobalScope();
+testStaticScope();
+testStaticScope();
+testStaticScope();
+?>`,
+
+        "loops": `<?php
+echo "For loop: ";
+for ($i = 1; $i <= 5; $i++) {
+    echo $i . " ";
+}
+echo "<br>";
+
+echo "While loop: ";
+$j = 1;
+while ($j <= 5) {
+    echo $j . " ";
+    $j++;
+}
+echo "<br>";
+
+echo "Do While loop: ";
+$k = 1;
+do {
+    echo $k . " ";
+    $k++;
+} while ($k <= 5);
+echo "<br>";
+
+echo "Foreach loop: ";
+$fruits = array("Apple", "Mango", "Banana");
+foreach ($fruits as $fruit) {
+    echo $fruit . " ";
+}
+?>`,
+
+        "arrays": `<?php
+$indexedArray = array("Red", "Green", "Blue");
+echo "Indexed Array: " . $indexedArray[0] . ", " . $indexedArray[1] . "<br>";
+
+$assocArray = array("name" => "Darshan", "course" => "IMSC", "year" => 2);
+echo "Associative Array: " . $assocArray["name"] . " studies " . $assocArray["course"] . "<br>";
+
+$multiArray = array(
+    array("Darshan", 20, "IMSC"),
+    array("Riya", 21, "BCA")
+);
+echo "Multidimensional Array: " . $multiArray[0][0] . " is in " . $multiArray[0][2];
+?>`,
+
+        "functions": `<?php
+function greet() {
+    echo "Hello, welcome to PHP!<br>";
+}
+
+function add($a, $b) {
+    return $a + $b;
+}
+
+function greetUser($name = "Guest") {
+    echo "Hello, " . $name . "!<br>";
+}
+
+greet();
+echo "Sum = " . add(15, 25) . "<br>";
+greetUser();
+greetUser("Darshan");
+?>`,
+
+        "switch": `<?php
+$day = "Tue";
+
+switch ($day) {
+    case "Mon":
+        echo "Start of week";
+        break;
+    case "Tue":
+        echo "Second day";
+        break;
+    default:
+        echo "Some other day";
+}
+?>`
+    };
+
+    function checkLocalMatch(q) {
+        const query = q.toLowerCase().trim();
+        if (query === '1' || (query.includes('student') && query.includes('age') && query.includes('get'))) return examQuestions["p1"];
+        if (query === '2' || (query.includes('student') && query.includes('email') && query.includes('course') && query.includes('post'))) return examQuestions["p2"];
+        if (query === '3' || query.includes('registration')) return examQuestions["p3"];
+        if (query === '4' || (query.includes('search') && query.includes('student'))) return examQuestions["p4"];
+        if (query === '5' || query.includes('marks') || query.includes('percentage') || query.includes('grade')) return examQuestions["p5"];
+        if (query === '6' || query.includes('feedback') || query.includes('rating')) return examQuestions["p6"];
+        if (query === '7' || query.includes('admission') || (query.includes('dob') && query.includes('address'))) return examQuestions["p7"];
+        
+        if (query.includes('variable') || query.includes('scope') || query.includes('static')) return examQuestions["variables_scope"];
+        if (query.includes('loop') || query.includes('foreach') || query.includes('while') || query.includes('for loop')) return examQuestions["loops"];
+        if (query.includes('array') || query.includes('associative') || query.includes('multidimensional')) return examQuestions["arrays"];
+        if (query.includes('function') || query.includes('parameter') || query.includes('default argument')) return examQuestions["functions"];
+        if (query.includes('switch') || query.includes('day')) return examQuestions["switch"];
+        
+        return null;
+    }
+
+    // Clean code: NO comments, NO emojis, NO markdown fences, pure code only
+    function sanitizeCode(text) {
+        if (!text) return '';
+        let code = text.trim();
+
+        // Remove markdown code fences if present
+        const fenceMatch = code.match(/```(?:[a-zA-Z]*)\n([\s\S]*?)```/);
+        if (fenceMatch) {
+            code = fenceMatch[1];
+        } else {
+            code = code.replace(/^```[a-zA-Z]*\n?/, '').replace(/\n?```$/, '');
+        }
+
+        // Remove HTML comments
+        code = code.replace(/<!--[\s\S]*?-->/g, '');
+
+        // Remove multi-line comments
+        code = code.replace(/\/\*[\s\S]*?\*\//g, '');
+
+        // Remove single-line comments // (preserve http:// and https://)
+        code = code.split('\n').map(line => {
+            const idx = line.indexOf('//');
+            if (idx !== -1) {
+                const prev = line.substring(0, idx);
+                if (!prev.endsWith('http:') && !prev.endsWith('https:')) {
+                    return prev.trimEnd();
+                }
+            }
+            if (/^\s*#(?![0-9a-fA-F]{3,8}\b)/.test(line)) {
+                return '';
+            }
+            return line;
+        }).join('\n');
+
+        // Remove emojis
+        code = code.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '');
+
+        // Remove excessive empty lines
+        code = code.replace(/\n{3,}/g, '\n\n').trim();
+
+        return code;
+    }
+
+    async function handleGenerate() {
+        const query = searchInput.value.trim();
+        if (!query) return;
+
+        // Reset UI
+        generateBtn.disabled = true;
+        statusMsg.className = 'status-msg';
+        statusMsg.innerText = 'Generating code...';
+        statusMsg.style.display = 'block';
+        codeWrapper.style.display = 'none';
+
+        // 1. Check local match
+        const localMatch = checkLocalMatch(query);
+        if (localMatch) {
+            displayCode(sanitizeCode(localMatch));
+            return;
+        }
+
+        // 2. Query AI model with multi-model fallback
+        try {
+            const systemPrompt = "You are an expert college PHP practical exam solution engine. Generate production-ready, clean, error-free PHP 7.4/8.x code for university practical exams.\\n" +
+                "RULES FOR 100% EXAM ACCURACY:\\n" +
+                "1. Self-contained single file with complete HTML: <!DOCTYPE html><html><head><title>...</title></head><body>...</body></html>.\\n" +
+                "2. Form method must match request (GET or POST), with action=\\\"\\\".\\n" +
+                "3. Process PHP logic inside the same file using if(isset($_POST['...'])) or if(isset($_GET['...'])).\\n" +
+                "4. Always sanitize inputs with htmlspecialchars() to satisfy viva security checks.\\n" +
+                "5. Display output clearly below the form using echo tags, lists, or tables as requested.\\n" +
+                "6. STRICTLY NO comments (no //, no /* */, no <!-- -->, no #).\\n" +
+                "7. STRICTLY NO emojis.\\n" +
+                "8. STRICTLY NO explanations, NO introductory or concluding text, NO markdown code fences (no ```).\\n" +
+                "9. Indentation must be clean and standardized with 4 spaces.";
+            
+            const candidateModels = ['openai-fast', 'gpt-oss-20b'];
+            let rawText = '';
+            let success = false;
+
+            for (const model of candidateModels) {
+                try {
+                    const response = await fetch('https://text.pollinations.ai/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            messages: [
+                                { role: 'system', content: systemPrompt },
+                                { role: 'user', content: query }
+                            ],
+                            model: model
+                        })
+                    });
+
+                    if (response.ok) {
+                        const txt = await response.text();
+                        if (txt && !txt.includes('Free limit reached') && !txt.includes('SERVICE_UNAVAILABLE') && !txt.includes('"status":503')) {
+                            rawText = txt;
+                            success = true;
+                            break;
+                        }
+                    }
+                } catch (e) {
+                    // Try next candidate
+                }
+            }
+
+            if (!success || !rawText) {
+                throw new Error('All AI models unavailable');
+            }
+
+            const cleaned = sanitizeCode(rawText);
+            if (!cleaned) throw new Error('Empty response received');
+            displayCode(cleaned);
+        } catch (error) {
+            console.error('AI Error:', error);
+            statusMsg.className = 'status-msg error';
+            statusMsg.innerText = 'AI rate limit reached. Please wait 15s and retry, or use keywords like class, prime, login, calculator, mysql.';
+            generateBtn.disabled = false;
+        }
+    }
+
+    function displayCode(code) {
+        codeOutput.textContent = code;
+        codeWrapper.style.display = 'block';
+        statusMsg.style.display = 'none';
+        generateBtn.disabled = false;
+    }
+
+    generateBtn.addEventListener('click', handleGenerate);
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            handleGenerate();
+        }
+    });
+
+    copyBtn.addEventListener('click', () => {
+        const text = codeOutput.textContent;
+        if (!text) return;
+
+        navigator.clipboard.writeText(text).then(() => {
+            copyBtn.classList.add('copied');
+            copyBtn.innerText = 'Copied';
+            setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                copyBtn.innerText = 'Copy';
+            }, 1500);
+        });
+    });
+</script>
+
+</body>
+</html>

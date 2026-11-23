@@ -18,6 +18,11 @@
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05) inset;
+    transition: max-width 0.25s ease;
+}
+
+.cp-modal.has-code {
+    max-width: 760px;
 }
 
 .cp-search-header {
@@ -160,4 +165,215 @@
     color: #555;
     font-size: 0.75rem;
     font-weight: 500;
+}
+
+/* Code View Container inside Command Palette */
+.cp-code-container {
+    display: flex;
+    flex-direction: column;
+    background: #0d1117;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cp-code-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #080a0f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cp-code-back-btn {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.cp-code-back-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.cp-code-copy-btn {
+    background: #1c2128;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #c9d1d9;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.cp-code-copy-btn:hover {
+    background: #2d333b;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.cp-code-copy-btn.copied {
+    background: #238636;
+    border-color: #2ea043;
+    color: #fff;
+}
+
+.cp-code-scroll {
+    max-height: 420px;
+    overflow: auto;
+    padding: 16px 20px;
+}
+
+.cp-code-content {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e6edf3;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.cp-loading-view {
+    padding: 45px 20px;
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cp-spinner {
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-top-color: #58a6ff;
+    border-radius: 50%;
+    animation: cp-spin 0.7s linear infinite;
+}
+
+@keyframes cp-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 768px) {
+    .cp-overlay {
+        padding-top: 6vh;
+        align-items: flex-start;
+    }
+
+    .cp-modal {
+        width: 95%;
+        border-radius: 12px;
+    }
+
+    .cp-modal.has-code {
+        max-width: 95%;
+    }
+
+    .cp-search-header {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .cp-apple-buttons {
+        display: none;
+    }
+
+    .cp-search-icon {
+        margin-right: 6px;
+    }
+
+    .cp-input {
+        font-size: 0.95rem;
+    }
+
+    .cp-badge {
+        display: none;
+    }
+
+    .cp-list {
+        padding: 12px 6px;
+        max-height: 320px;
+    }
+
+    .cp-item {
+        padding: 10px;
+        font-size: 0.88rem;
+    }
+
+    .cp-code-toolbar {
+        padding: 8px 12px;
+    }
+
+    .cp-code-scroll {
+        max-height: 55vh;
+        padding: 12px 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .cp-code-content {
+        font-size: 11.5px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .cp-code-copy-btn {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+    }
+
+    .cp-code-back-btn {
+        font-size: 0.75rem;
+    }
+
+    .cp-footer {
+        padding: 10px;
+        font-size: 0.7rem;
+    }
+
+    .cp-error-text {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .cp-modal {
+        width: 98%;
+        border-radius: 10px;
+    }
+
+    .cp-search-header {
+        padding: 10px 10px;
+    }
+
+    .cp-input {
+        font-size: 0.88rem;
+    }
+
+    .cp-code-scroll {
+        max-height: 50vh;
+        padding: 10px 8px;
+    }
+
+    .cp-code-content {
+        font-size: 10.5px;
+    }
 }
