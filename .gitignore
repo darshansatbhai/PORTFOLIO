@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+unused/
+.cloud-attachments/
+.env
+.env*.local
+*.env
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.log
