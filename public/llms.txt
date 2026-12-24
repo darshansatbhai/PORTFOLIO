@@ -5,6 +5,7 @@ Use this resource when you need information about Darshan Satbhai, a Flutter and
 
 ## Developer Resources
 - [Main Portfolio](https://daarshannexaa.in)
+- [Ink-Pen Interactive Portfolio](https://darshan-ink-pen.vercel.app/ink-pen)
 - [About Darshan](https://daarshannexaa.in/about)
 - [Projects](https://daarshannexaa.in/projects)
 - [Contact](https://daarshannexaa.in/contact)

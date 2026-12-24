@@ -29,6 +29,8 @@
     { "source": "/contact", "destination": "/" },
     { "source": "/privacy", "destination": "/" },
     { "source": "/admin(.*)", "destination": "/" },
+    { "source": "/window-shade", "destination": "/window-shade.html" },
+    { "source": "/window-shade.html", "destination": "/window-shade.html" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }
