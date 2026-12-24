@@ -14,8 +14,8 @@
       ]
     }
   ],
-  "rewrites": [
-    { "source": "/ink-pen", "destination": "/index.html" },
-    { "source": "/ink-pen.html", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/ink-pen", "destination": "/", "permanent": true },
+    { "source": "/ink-pen.html", "destination": "/", "permanent": true }
   ]
 }
