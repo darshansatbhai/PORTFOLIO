@@ -1,5 +1,19 @@
 {
   "cleanUrls": true,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*text/markdown.*)"
+        }
+      ],
+      "dest": "/llms.txt",
+      "headers": { "Vary": "Accept" }
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -24,17 +38,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "header",
-          "key": "Accept",
-          "value": "(.*text/markdown.*)"
-        }
-      ],
-      "destination": "/llms.txt"
-    },
     { "source": "/window-shade", "destination": "/window-shade.html" },
     { "source": "/window-shade.html", "destination": "/window-shade.html" }
   ]
