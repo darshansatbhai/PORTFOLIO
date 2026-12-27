@@ -4,10 +4,22 @@
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept, Accept-Encoding"
-        }
+        { "key": "Vary", "value": "Accept, Accept-Encoding" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/og-cover.jpg",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800" }
       ]
     }
   ],
@@ -23,14 +35,7 @@
       ],
       "destination": "/llms.txt"
     },
-    { "source": "/", "destination": "/" },
-    { "source": "/about", "destination": "/" },
-    { "source": "/projects", "destination": "/" },
-    { "source": "/contact", "destination": "/" },
-    { "source": "/privacy", "destination": "/" },
-    { "source": "/admin(.*)", "destination": "/" },
     { "source": "/window-shade", "destination": "/window-shade.html" },
-    { "source": "/window-shade.html", "destination": "/window-shade.html" },
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/window-shade.html", "destination": "/window-shade.html" }
   ]
 }

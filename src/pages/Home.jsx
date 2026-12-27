@@ -30,7 +30,7 @@ const ScrollRevealText = ({ text }) => {
             {words.map((word, i) => {
                 const start = i / words.length;
                 const end = start + (1 / words.length);
-                const opacity = useTransform(scrollYProgress, [start, end], [0.2, 1]);
+                const opacity = useTransform(scrollYProgress, [start, end], [0.5, 1]);
                 return (
                     <motion.span key={i} style={{ opacity }} className="reveal-word">
                         {word}{" "}
@@ -79,7 +79,7 @@ const Home = () => {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8, duration: 1 }}
                     >
-                        <p>Creative Developer • Prompt Engineer</p>
+                        <p>Flutter &amp; React Developer • AI Builder</p>
                         <ArrowDown className="scroll-indicator" style={{ marginTop: '2rem' }} />
                     </motion.div>
                 </motion.div>
@@ -93,7 +93,7 @@ const Home = () => {
             {/* ═━═━═━═━═━═━═ SCROLL REVEAL STATEMENT ═━═━═━═━═━═━═ */}
             <section className="statement-section padding-global padding-section-large">
                 <div className="container-large">
-                    <ScrollRevealText text="I craft digital masterpieces through advanced AI and prompt engineering. From ultra-low-latency desktop clients to sleek web applications, I focus on architecting logic and generating products that feel alive at 10x speed." />
+                    <ScrollRevealText text="I build high-performance digital products using modern AI workflows. From low-latency desktop tools to responsive web apps, I focus on solid architecture and fluid interactions delivered rapidly." />
                 </div>
             </section>
 
@@ -113,7 +113,7 @@ const Home = () => {
                             { step: '01', title: 'AI Orchestration', desc: 'Translating complex ideas into precise prompts to rapidly scaffold robust, scalable architectures.' },
                             { step: '02', title: 'Component Engineering', desc: 'Refining generated code into modular, highly interactive React and Framer Motion components.' },
                             { step: '03', title: 'System Integration', desc: 'Connecting Firebase, Node.js, and APIs to ensure seamless, real-time data flow and security.' },
-                            { step: '04', title: 'Premium Polish', desc: 'Adding micro-interactions, Liquid Glass physics, and custom shaders for that final "God-Tier" feel.' },
+                            { step: '04', title: 'Premium Polish', desc: 'Adding micro-interactions, fluid physics, and custom shaders for a polished, production-grade feel.' },
                         ].map((item, i) => (
                             <FadeUp key={i} delay={i * 0.1}>
                                 <div className="process-card" style={{
@@ -169,11 +169,11 @@ const Home = () => {
                                     lineHeight: '1.6', 
                                     marginTop: '16px' 
                                 }}>
-                                    It's like an Elgato Stream Deck, but in your Android phone! A full-stack, open-ecosystem wireless control suite that turns any smartphone into an ultra-low-latency, encrypted touch-screen control panel for Windows PCs over local Wi-Fi.
+                                    Turn any Android phone into an ultra-low-latency, encrypted touch-screen control deck for Windows over local Wi-Fi.
                                 </p>
                             </div>
-                            <Link to="/projects" className="interactive-btn interactive">
-                                EXPLORE PROJECT <ArrowUpRight />
+                            <Link to="/projects/windeck" className="interactive-btn interactive">
+                                VIEW CASE STUDY <ArrowUpRight />
                             </Link>
                         </div>
                     </div>
@@ -215,8 +215,8 @@ const Home = () => {
                                     An elegant, high-performance music streaming application built for absolute audio immersion. Featuring custom Liquid Glass mini-players, dynamic themes based on album art, and an ultra-smooth Flutter-based architecture.
                                 </p>
                             </div>
-                            <Link to="/projects" className="interactive-btn interactive">
-                                EXPLORE APP <ArrowUpRight />
+                            <Link to="/projects/echo" className="interactive-btn interactive">
+                                Explore app <ArrowUpRight />
                             </Link>
                         </div>
                     </div>
@@ -238,8 +238,8 @@ const Home = () => {
                         </ScrollReveal>
                         <ScrollReveal delay={0.2} className="bento-small interactive">
                             <Tilt tiltMaxAngleX={10} tiltMaxAngleY={10} scale={1.05} transitionSpeed={2000} className="bento-item" style={{ height: '100%' }}>
-                                <h3>7+</h3>
-                                <p>Projects Shipped</p>
+                                <h3>Product Delivery</h3>
+                                <p>7+ projects shipped end to end, from concept to production.</p>
                             </Tilt>
                         </ScrollReveal>
                         <ScrollReveal delay={0.3} className="bento-small interactive">
@@ -251,13 +251,13 @@ const Home = () => {
                         <ScrollReveal delay={0.4} className="bento-medium interactive">
                             <Tilt tiltMaxAngleX={5} tiltMaxAngleY={5} scale={1.02} transitionSpeed={2000} className="bento-item" style={{ height: '100%' }}>
                                 <h3>Interaction Design</h3>
-                                <p>Crafting micro-interactions, custom cursors, and smooth page transitions with Framer Motion and Lenis.</p>
+                                <p>Crafting micro-interactions, custom cursors and fast page transitions with Framer Motion.</p>
                             </Tilt>
                         </ScrollReveal>
                         <ScrollReveal delay={0.5} className="bento-medium interactive">
                             <Tilt tiltMaxAngleX={5} tiltMaxAngleY={5} scale={1.02} transitionSpeed={2000} className="bento-item" style={{ height: '100%' }}>
-                                <h3>AI Augmented</h3>
-                                <p>10x development speed by leveraging cutting-edge AI workflows.</p>
+                                <h3>AI-Augmented</h3>
+                                <p>Accelerating delivery and prototyping with modern AI-assisted workflows.</p>
                             </Tilt>
                         </ScrollReveal>
                     </div>

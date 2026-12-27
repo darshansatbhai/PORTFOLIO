@@ -1,4 +1,5 @@
-import React, { useState } from 'react'; 
+import React, { useState, useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { Share2, Shield, Smartphone, Monitor, Info, ArrowRight, ExternalLink, Lock, Clock, Zap, Code, Terminal, Sparkles, FileText } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import './Projects.css';
@@ -12,15 +13,15 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'Utility',
         age: 'E',
-        iconUrl: '/playstore_icon.jpg',
-        actionBtn: { text: 'Install', link: 'https://website-fawn-nine-99.vercel.app/' },
-        githubLink: null,
+        iconUrl: '/playstore_icon.webp',
+        actionBtn: { text: 'Open App', link: 'https://windeck-app.vercel.app/' },
+        githubLink: 'https://github.com/darshansatbhai/WINDECK',
         gallery: [
-            '/windeck/1_connect_pc.png',
-            '/windeck/2_launch_apps.png',
-            '/windeck/3_system_control.png',
-            '/windeck/4_website_access.png',
-            '/windeck/5_app_specific_controls.png'
+            '/windeck/1_connect_pc.webp',
+            '/windeck/2_launch_apps.webp',
+            '/windeck/3_system_control.webp',
+            '/windeck/4_website_access.webp',
+            '/windeck/5_app_specific_controls.webp'
         ],
         aboutDesc: (
             <>
@@ -58,15 +59,15 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'Web App',
         age: 'E',
-        iconUrl: '/spiddy/icon.jpg',
+        iconUrl: '/spiddy/icon.webp',
         actionBtn: { text: 'Open App', link: 'https://spiddy-web.vercel.app' },
-        githubLink: 'https://github.com/Satbhai444/Spiddy-Web',
+        githubLink: 'https://github.com/darshansatbhai/Spiddy-Web',
         gallery: [
-            '/spiddy/1.png',
-            '/spiddy/2.png',
-            '/spiddy/3.png',
-            '/spiddy/4.png',
-            '/spiddy/5.png'
+            '/spiddy/1.webp',
+            '/spiddy/2.webp',
+            '/spiddy/3.webp',
+            '/spiddy/4.webp',
+            '/spiddy/5.webp'
         ],
         aboutDesc: (
             <>
@@ -103,9 +104,9 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'VS Code Extension',
         age: 'Dev',
-        iconUrl: '/codedoctor/icon.jpg',
+        iconUrl: '/codedoctor/icon.webp',
         actionBtn: { text: 'Marketplace', link: 'https://marketplace.visualstudio.com/items?itemName=satbhai444.codedoctor' },
-        githubLink: 'https://github.com/satbhai444/codedoctor',
+        githubLink: 'https://github.com/darshansatbhai/codedoctor',
         gallery: [],
         aboutDesc: (
             <>
@@ -137,9 +138,9 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'VS Code Extension',
         age: 'Dev',
-        iconUrl: '/lazyreadme/icon.jpg',
+        iconUrl: '/lazyreadme/icon.webp',
         actionBtn: { text: 'Marketplace', link: 'https://marketplace.visualstudio.com/items?itemName=satbhai444.lazyreadme' },
-        githubLink: 'https://github.com/satbhai444/lazyreadme',
+        githubLink: 'https://github.com/darshansatbhai/lazyreadme',
         gallery: [],
         aboutDesc: (
             <>
@@ -171,11 +172,11 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'Web App',
         age: 'E',
-        iconUrl: 'https://raw.githubusercontent.com/Satbhai444/my-3d-portfolio/main/public/logo512.png',
+        iconUrl: '/project-icons/my3dportfolio.webp',
         actionBtn: { text: 'View Portfolio', link: 'https://my-3d-portfolio-cyan.vercel.app/' },
-        githubLink: 'https://github.com/Satbhai444/my-3d-portfolio',
+        githubLink: 'https://github.com/darshansatbhai/my-3d-portfolio',
         gallery: [
-            'https://raw.githubusercontent.com/Satbhai444/my-3d-portfolio/main/public/logo512.png'
+            '/project-icons/my3dportfolio.webp'
         ],
         aboutDesc: (
             <>
@@ -207,11 +208,11 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'Web App',
         age: 'E',
-        iconUrl: 'https://raw.githubusercontent.com/Satbhai444/Solar-System-Explorer/main/og-image.png',
+        iconUrl: '/project-icons/solarsystem.webp',
         actionBtn: { text: 'Explore System', link: 'https://solar-system-exploreerr.vercel.app/' },
-        githubLink: 'https://github.com/Satbhai444/Solar-System-Explorer',
+        githubLink: 'https://github.com/darshansatbhai/Solar-System-Explorer',
         gallery: [
-            'https://raw.githubusercontent.com/Satbhai444/Solar-System-Explorer/main/og-image.png'
+            '/project-icons/solarsystem.webp'
         ],
         aboutDesc: (
             <>
@@ -243,11 +244,11 @@ const PROJECTS_DATA = {
         price: 'Free',
         platform: 'Web Game',
         age: 'E',
-        iconUrl: '/urban-runner-icon.jpg',
-        actionBtn: { text: 'Play Game', link: 'https://urban-runner-zeta.vercel.app/' },
-        githubLink: 'https://github.com/Satbhai444/urban-runner',
+        iconUrl: '/urban-runner-icon.webp',
+        actionBtn: { text: 'View Source', link: 'https://github.com/darshansatbhai/urban-runner' },
+        githubLink: 'https://github.com/darshansatbhai/urban-runner',
         gallery: [
-            '/urban-runner-icon.jpg'
+            '/urban-runner-icon.webp'
         ],
         aboutDesc: (
             <>
@@ -275,24 +276,189 @@ const PROJECTS_DATA = {
             }
         ],
         devStack: 'Frontend: Three.js, Rapier Physics (WASM), Vite, Web Audio API\nDeployment: Vercel'
+    },
+    moneymate: {
+        id: 'moneymate',
+        title: 'MoneyMate AI',
+        developer: 'Darshan Satbhai',
+        category: 'AI & Fintech · Telegram Bot',
+        price: 'Free',
+        platform: 'Telegram Bot',
+        age: 'E',
+        iconUrl: '/project-icons/moneymate.svg',
+        actionBtn: { text: 'Open Website', link: 'https://moneymate-website.vercel.app' },
+        githubLink: 'https://github.com/darshansatbhai/MoneyMate',
+        gallery: [],
+        aboutDesc: (
+            <>
+                <strong>Personal finance on Telegram, in plain language.</strong><br /><br />
+                MoneyMate AI is a conversational Telegram bot that reads normal Hindi, English or Hinglish messages and turns them into structured expense, income and udhaar entries. Ask for a monthly summary and get a clean breakdown without opening a spreadsheet.
+            </>
+        ),
+        featuresTitle: 'Bot Features',
+        featuresDesc: 'Built for everyday money tracking in chat.',
+        features: [
+            { icon: <Sparkles size={24} />, title: 'Natural Language Parsing', desc: 'Type a message like “chai 20” or “paid Rohan 500” and the bot logs it.' },
+            { icon: <FileText size={24} />, title: 'Expense, Income & Udhaar', desc: 'Separate ledgers for daily spend, incoming payments and money lent to friends.' },
+            { icon: <Zap size={24} />, title: 'Monthly Summaries', desc: 'Get a quick monthly report right inside the Telegram chat.' }
+        ],
+        devStack: 'Backend: Python, AI NLP, SQLite\nPlatform: Telegram Bot API\nDeployment: Vercel'
+    },
+    satbhaiupi: {
+        id: 'satbhaiupi',
+        title: 'Satbhai UPI',
+        developer: 'Darshan Satbhai',
+        category: 'Fintech Simulator · Java',
+        price: 'Free',
+        platform: 'Web App',
+        age: 'E',
+        iconUrl: '/project-icons/satbhaiupi.svg',
+        actionBtn: { text: 'Open App', link: 'https://satbhai-upi-app.onrender.com' },
+        githubLink: 'https://github.com/darshansatbhai/satbhai-upi-app',
+        gallery: [],
+        aboutDesc: (
+            <>
+                <strong>A UPI payment simulator with real accounting logic.</strong><br /><br />
+                Satbhai UPI models how real UPI transfers work: atomic debits and credits, double-entry ledger rows and QR-based payments. It is a mobile-first Java and SQLite app built to learn and demonstrate safe payment flows.
+            </>
+        ),
+        featuresTitle: 'App Features',
+        featuresDesc: 'Payment mechanics built with correctness in mind.',
+        features: [
+            { icon: <Lock size={24} />, title: 'Double-Entry Ledger', desc: 'Every transfer writes balanced debit and credit entries in SQLite.' },
+            { icon: <Zap size={24} />, title: 'QR Pay & Receive', desc: 'Generate and scan QR codes for instant peer transfers.' },
+            { icon: <FileText size={24} />, title: 'Receipts & History', desc: 'Each transaction gets a receipt and appears in a responsive history view.' }
+        ],
+        devStack: 'Backend: Java, SQLite, REST API\nFrontend: HTML, CSS\nDeployment: Render'
+    },
+    echo: {
+        id: 'echo',
+        title: 'Echo Music',
+        developer: 'Darshan Satbhai',
+        category: 'Music Player · Flutter',
+        price: 'Free',
+        platform: 'Android App',
+        age: 'E',
+        iconUrl: '/music_player.webp',
+        actionBtn: { text: 'Visit Website', link: 'https://echomusic.fun' },
+        githubLink: 'https://github.com/darshansatbhai/Echo-Music',
+        gallery: ['/music_player.webp'],
+        aboutDesc: (
+            <>
+                <strong>A clean, ad-free music player for Android.</strong><br /><br />
+                Echo Music is a Flutter-based Android player built for distraction-free listening. It shows time-synced lyrics next to album art, lets you cache tracks offline and gives you full control over the play queue.
+            </>
+        ),
+        featuresTitle: 'Player Features',
+        featuresDesc: 'Small details that make daily listening better.',
+        features: [
+            { icon: <Sparkles size={24} />, title: 'Synced Lyrics', desc: 'Time-matched lyrics that scroll along with the current song.' },
+            { icon: <Clock size={24} />, title: 'Offline Downloads', desc: 'Cache your favourite tracks and listen without a network.' },
+            { icon: <Zap size={24} />, title: 'Custom Queues', desc: 'Reorder and manage the queue with responsive touch gestures.' }
+        ],
+        devStack: 'Mobile: Flutter, Dart, Audio Service\nPlatform: Android'
     }
 };
 
 const Projects = () => {
-    const [activeId, setActiveId] = useState('windeck');
-    
-    const handleSwitch = (id) => {
-        setActiveId(id);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+    const { projectId } = useParams();
+    const validId = projectId && PROJECTS_DATA[projectId] ? projectId : 'windeck';
+    const [activeId, setActiveId] = useState(validId);
+
+    useEffect(() => {
+        setActiveId(validId);
+    }, [validId]);
 
     const project = PROJECTS_DATA[activeId];
     const otherProjects = Object.values(PROJECTS_DATA).filter(p => p.id !== activeId);
+
+    useEffect(() => {
+        const id = 'project-jsonld';
+        let el = document.getElementById(id);
+        if (!el) {
+            el = document.createElement('script');
+            el.type = 'application/ld+json';
+            el.id = id;
+            document.head.appendChild(el);
+        }
+        if (!projectId) {
+            el.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: 'Projects by Darshan Satbhai',
+                itemListElement: Object.values(PROJECTS_DATA).map((p, i) => ({
+                    '@type': 'ListItem',
+                    position: i + 1,
+                    name: p.title,
+                    url: `https://www.daarshannexaa.in/projects/${p.id}`
+                }))
+            });
+        } else {
+            el.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'SoftwareApplication',
+                name: project.title,
+                description: project.category + ' project by Darshan Satbhai.',
+                url: `https://www.daarshannexaa.in/projects/${project.id}`,
+                applicationCategory: project.category,
+                operatingSystem: project.platform,
+                author: {
+                    '@type': 'Person',
+                    '@id': 'https://www.daarshannexaa.in/#person',
+                    name: 'Darshan Satbhai',
+                    url: 'https://www.daarshannexaa.in/'
+                },
+                sameAs: [project.actionBtn.link, project.githubLink].filter(Boolean)
+            });
+        }
+        return () => { el?.remove(); };
+    }, [project, projectId]);
+
+    if (!projectId) {
+        const allProjects = Object.values(PROJECTS_DATA);
+        return (
+            <div className="ps-wrapper">
+                <div className="ps-container">
+                    <nav aria-label="Breadcrumb" className="ps-breadcrumb">
+                        <Link to="/">Home</Link><span>/</span><span aria-current="page">Projects</span>
+                    </nav>
+                    <header className="ps-header ps-index-header">
+                        <div className="ps-app-details">
+                            <h1 className="ps-title">Projects by Darshan Satbhai</h1>
+                            <p className="ps-developer">Flutter apps, React websites, AI tools and games — 10 live projects.</p>
+                            <p className="ps-category">Ahmedabad, India · Built by Darshan Satbhai</p>
+                        </div>
+                    </header>
+                    <section aria-label="All projects">
+                        <div className="ps-suggestions-grid ps-all-grid">
+                            {allProjects.map(p => (
+                                <Link key={p.id} to={`/projects/${p.id}`} className="ps-suggestion-card interactive ps-project-card">
+                                    <div className="ps-suggestion-icon">
+                                        <img src={p.iconUrl} alt={`${p.title} icon`} loading="lazy" />
+                                    </div>
+                                    <div className="ps-suggestion-details">
+                                        <h2>{p.title}</h2>
+                                        <p>{p.category}</p>
+                                        <p className="ps-project-desc">{p.d}</p>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="ps-wrapper">
             <div className="ps-container">
                 
+                {/* ═══════ BREADCRUMB ═══════ */}
+                <nav aria-label="Breadcrumb" className="ps-breadcrumb">
+                    <Link to="/">Home</Link><span>/</span><Link to="/projects">Projects</Link><span>/</span><span aria-current="page">{project.title}</span>
+                </nav>
+
                 {/* ═══════ HEADER ═══════ */}
                 <header className="ps-header">
                     <div className="ps-app-icon">
@@ -448,7 +614,7 @@ const Projects = () => {
                     
                     <div className="ps-suggestions-grid">
                         {otherProjects.map(p => (
-                            <div key={p.id} className="ps-suggestion-card interactive" onClick={() => handleSwitch(p.id)}>
+                            <Link key={p.id} to={`/projects/${p.id}`} className="ps-suggestion-card interactive" onClick={() => { setActiveId(p.id); window.scrollTo({ top: 0 }); }}>
                                 <div className="ps-suggestion-icon">
                                     <img src={p.iconUrl} alt={p.title} loading="lazy" />
                                 </div>
@@ -456,7 +622,7 @@ const Projects = () => {
                                     <h3>{p.title}</h3>
                                     <p>{p.category.split('·')[0].trim()}</p>
                                 </div>
-                            </div>
+                            </Link>
                         ))}
                     </div>
                 </section>

@@ -134,6 +134,7 @@ const DynamicIsland = () => {
     };
 
     // Animation variants - use a percentage max-width or just rely on CSS
+    const viewportW = typeof window !== 'undefined' ? window.innerWidth : 420;
     const islandVariants = {
         idle: { 
             width: sectionData ? 140 : 100, 
@@ -142,13 +143,13 @@ const DynamicIsland = () => {
             transition: { type: "spring", stiffness: 400, damping: 25 }
         },
         hovered: { 
-            width: Math.min(380, window.innerWidth - 32), 
+            width: Math.min(380, viewportW - 32), 
             height: 200, 
             borderRadius: 32,
             transition: { type: "spring", stiffness: 400, damping: 25 }
         },
         notifying: {
-            width: Math.min(280, window.innerWidth - 32),
+            width: Math.min(280, viewportW - 32),
             height: 45,
             borderRadius: 24,
             transition: { type: "spring", stiffness: 400, damping: 25 }
@@ -284,14 +285,14 @@ const DynamicIsland = () => {
 
                             <div className="di-bottom-row">
                                 <div className="di-btn-group">
-                                    <a href="mailto:daarshannexaa@gmail.com" className="di-hire-btn">Hire Me</a>
+                                    <a href="mailto:darshansatbhai38@gmail.com" className="di-hire-btn">Hire Me</a>
                                     <button className="di-copy-btn" onClick={handleCopyLink} title="Copy Link">
                                         <Share2 size={16} />
                                     </button>
                                 </div>
                                 <div className="di-actions">
-                                    <a href="https://github.com/Satbhai444" target="_blank" rel="noreferrer" title="GitHub" className="social-btn github-btn"><FaGithub size={18} /></a>
-                                    <a href="https://www.linkedin.com/in/darshansatbhai/" target="_blank" rel="noreferrer" title="LinkedIn" className="social-btn linkedin-btn"><FaLinkedin size={18} /></a>
+                                    <a href="https://github.com/satbhai444" target="_blank" rel="noopener noreferrer" title="GitHub" className="social-btn github-btn"><FaGithub size={18} /></a>
+                                    <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noopener noreferrer" title="LinkedIn" className="social-btn linkedin-btn"><FaLinkedin size={18} /></a>
                                     <a href="https://www.instagram.com/darshaan_satbhai?igsh=c3BmMHdpY2Q4M2Ez" target="_blank" rel="noreferrer" title="Instagram" className="social-btn instagram-btn"><InstagramIcon size={18} /></a>
                                 </div>
                             </div>

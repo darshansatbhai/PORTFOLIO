@@ -5,12 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@studio-freight/react-lenis": "^0.0.47",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.29.2",
     "lucide-react": "^0.563.0",

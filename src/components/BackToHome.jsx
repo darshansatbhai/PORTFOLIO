@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
@@ -8,7 +8,11 @@ const BackToHome = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const isHome = location.pathname === '/';
-    const cameFromChatbot = sessionStorage.getItem('chatbot_from') === 'home';
+    const [cameFromChatbot, setCameFromChatbot] = useState(false);
+
+    useEffect(() => {
+        try { setCameFromChatbot(sessionStorage.getItem('chatbot_from') === 'home'); } catch (_) { setCameFromChatbot(false); }
+    }, [location.pathname]);
 
     const handleBack = () => {
         const scrollPos = sessionStorage.getItem('chatbot_scroll');

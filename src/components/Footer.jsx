@@ -60,13 +60,14 @@ const Footer = () => {
                             <Link to="/about">About</Link>
                             <Link to="/projects">Projects</Link>
                             <Link to="/contact">Contact</Link>
+                            <Link to="/privacy">Privacy Policy</Link>
                         </nav>
                     </div>
                     <div className="wf-footer-col">
                         <span className="wf-footer-label">SOCIALS</span>
                         <div className="wf-footer-nav-col">
                             <a href="https://github.com/satbhai444" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            <a href="https://www.linkedin.com/in/darshan-satbhai-212600423?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                             <a href="https://www.instagram.com/darshaan_satbhai?igsh=c3BmMHdpY2Q4M2Ez" target="_blank" rel="noopener noreferrer">Instagram</a>
                             <a href="https://buymeacoffee.com/darshansatbhai" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
                         </div>
@@ -75,7 +76,7 @@ const Footer = () => {
                         <span className="wf-footer-label">CONTACT</span>
                         <div className="wf-footer-nav-col">
                             <a href="mailto:darshansatbhai38@gmail.com">Email Me</a>
-                            <a href="https://www.linkedin.com/in/darshan-satbhai-212600423?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn Message</a>
+                            <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noopener noreferrer">LinkedIn Message</a>
                             <a href="https://www.instagram.com/darshaan_satbhai?igsh=c3BmMHdpY2Q4M2Ez" target="_blank" rel="noopener noreferrer">Instagram DM</a>
                         </div>
                     </div>
@@ -88,7 +89,7 @@ const Footer = () => {
                     <p className="wf-footer-copy">© {new Date().getFullYear()} DARSHAN SATBHAI. ALL RIGHTS RESERVED.</p>
                     <div className="wf-footer-socials">
                         <a href="https://github.com/satbhai444" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="github-hover"><FaGithub size={18} /></a>
-                        <a href="https://www.linkedin.com/in/darshan-satbhai-212600423?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="linkedin-hover"><FaLinkedin size={18} /></a>
+                        <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="linkedin-hover"><FaLinkedin size={18} /></a>
                         <a href="https://www.instagram.com/darshaan_satbhai?igsh=c3BmMHdpY2Q4M2Ez" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="instagram-hover"><InstagramIcon size={18} /></a>
                         <a href="mailto:darshansatbhai38@gmail.com" aria-label="Email" className="mail-hover"><FaEnvelope size={18} /></a>
                         <a href="https://buymeacoffee.com/darshansatbhai" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee" className="bmc-hover"><FaCoffee size={18} /></a>

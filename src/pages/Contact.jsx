@@ -5,6 +5,8 @@ import { Marquee } from '../components/MarqueeTilt';
 import './Contact.css';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || (API_BASE ? `${API_BASE}/api/contact` : '');
+const CONTACT_EMAIL = 'darshansatbhai38@gmail.com';
 
 const marqueeItems = ["Let's Talk", 'Schedule a Call', 'Start a Project', 'Get in Touch', 'Collaborate', 'Build Together', 'Hire Me', 'Work With Me'];
 
@@ -28,6 +30,7 @@ const FadeUp = ({ children, delay = 0, className = "" }) => {
 
 const FaqItem = ({ faq, index }) => {
     const [open, setOpen] = useState(false);
+    const panelId = `faq-panel-${index}`;
     return (
         <motion.div
             className="faq-item-v2 interactive"
@@ -36,25 +39,29 @@ const FaqItem = ({ faq, index }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
         >
-            <button className="faq-top-v2" onClick={() => setOpen(!open)}>
-                <span>{faq.q}</span>
+            <button
+                type="button"
+                className="faq-top-v2"
+                onClick={() => setOpen(!open)}
+                aria-expanded={open}
+                aria-controls={panelId}
+            >
+                <h3 style={{ margin: 0, font: 'inherit', textAlign: 'left' }}>{faq.q}</h3>
                 <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                    <ChevronDown size={20} />
+                    <ChevronDown size={20} aria-hidden="true" />
                 </motion.div>
             </button>
-            <AnimatePresence>
-                {open && (
-                    <motion.div
-                        className="faq-bottom-v2"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                        <p>{faq.a}</p>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <motion.div
+                id={panelId}
+                className="faq-bottom-v2"
+                initial={false}
+                animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                style={{ overflow: 'hidden' }}
+                aria-hidden={!open}
+            >
+                <p>{faq.a}</p>
+            </motion.div>
         </motion.div>
     );
 };
@@ -63,6 +70,7 @@ const Contact = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [status, setStatus] = useState('idle');
     const [errorMsg, setErrorMsg] = useState('');
+    const [mailtoHref, setMailtoHref] = useState('');
     
     // Typing indicator state
     const [isTyping, setIsTyping] = useState(false);
@@ -78,13 +86,30 @@ const Contact = () => {
         }, 1200);
     };
 
+    const openMailto = (reason = '') => {
+        const subject = `Project inquiry from ${formData.name || 'Website visitor'}`;
+        const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+        const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setMailtoHref(href);
+        setErrorMsg(reason);
+        setStatus('mailto');
+        window.location.href = href;
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setErrorMsg('');
+
+        if (!CONTACT_ENDPOINT) {
+            openMailto();
+            return;
+        }
+
         setStatus('sending');
         try {
-            const res = await fetch(`${API_BASE}/api/contact`, {
+            const res = await fetch(CONTACT_ENDPOINT, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({
                     name: formData.name,
                     email: formData.email,
@@ -92,19 +117,17 @@ const Contact = () => {
                 }),
             });
 
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
 
-            if (data.success) {
+            if (res.ok && data.success !== false && !data.error) {
                 setStatus('success');
                 setFormData({ name: '', email: '', message: '' });
-                setTimeout(() => setStatus('idle'), 4000);
+                setTimeout(() => setStatus('idle'), 5000);
             } else {
-                throw new Error(data.message || 'Failed to send');
+                throw new Error(data.message || data.error || 'Could not send message');
             }
         } catch (err) {
-            setStatus('error');
-            setErrorMsg(err?.message || 'Unknown Error');
-            setTimeout(() => { setStatus('idle'); setErrorMsg(''); }, 8000);
+            openMailto(`${err?.message || 'Mail service unavailable'} — opening your email app instead.`);
         }
     };
 
@@ -112,6 +135,7 @@ const Contact = () => {
         idle:    'Send Message',
         sending: 'Sending...',
         success: 'Message Sent ✓',
+        mailto:  'Email App Opened ✓',
         error:   `Error: ${errorMsg}`,
     }[status];
 
@@ -147,7 +171,7 @@ const Contact = () => {
                                 <a href="mailto:darshansatbhai38@gmail.com" className="interactive method-link">
                                     darshansatbhai38@gmail.com <ArrowUpRight size={16}/>
                                 </a>
-                                <a href="https://www.linkedin.com/in/darshan-satbhai-212600423?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer" className="interactive method-link">
+                                <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noreferrer" className="interactive method-link">
                                     LinkedIn <ArrowUpRight size={16}/>
                                 </a>
                             </div>
@@ -157,18 +181,18 @@ const Contact = () => {
                         <FadeUp delay={0.2} className="contact-form-wrapper">
                             <form className="sleek-form" onSubmit={handleSubmit}>
                                 <div className="input-group interactive">
-                                    <input type="text" name="name" value={formData.name} onChange={handleChange} required placeholder=" " />
-                                    <label>Your Name</label>
+                                    <input id="contact-name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required placeholder=" " />
+                                    <label htmlFor="contact-name">Your Name</label>
                                 </div>
                                 
                                 <div className="input-group interactive">
-                                    <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder=" " />
-                                    <label>Email Address</label>
+                                    <input id="contact-email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required placeholder=" " />
+                                    <label htmlFor="contact-email">Email Address</label>
                                 </div>
                                 
                                 <div className="input-group interactive">
-                                    <textarea name="message" value={formData.message} onChange={handleChange} required rows="4" placeholder=" " />
-                                    <label>Project Details</label>
+                                    <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required rows="4" placeholder=" " />
+                                    <label htmlFor="contact-message">Project Details</label>
                                 </div>
 
                                 <AnimatePresence>
@@ -194,10 +218,20 @@ const Contact = () => {
                                     type="submit"
                                     className={`interactive-btn-large interactive ${status === 'error' ? 'btn-error' : ''}`}
                                     disabled={status === 'sending'}
-                                    style={{ width: '100%', marginTop: '1rem', background: status === 'success' ? '#10b981' : 'white' }}
+                                    style={{ width: '100%', marginTop: '1rem', background: status === 'success' || status === 'mailto' ? '#10b981' : 'white' }}
                                 >
                                     {btnLabel}
                                 </button>
+                                {(status === 'mailto' || status === 'error') && (
+                                    <p role="status" aria-live="polite" style={{ marginTop: '0.9rem', fontSize: '0.88rem', color: '#b8bfd4', lineHeight: 1.5 }}>
+                                        {errorMsg || 'Opening your email app…'}{' '}
+                                        {status === 'mailto' && (
+                                            <>
+                                                If nothing opens, <a href={mailtoHref || `mailto:${CONTACT_EMAIL}`} style={{ color: '#aeb9ff', textDecoration: 'underline' }}>send it directly</a> or email <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#aeb9ff', textDecoration: 'underline' }}>{CONTACT_EMAIL}</a>.
+                                            </>
+                                        )}
+                                    </p>
+                                )}
                             </form>
                         </FadeUp>
                     </div>
@@ -210,7 +244,7 @@ const Contact = () => {
             <section className="padding-global padding-section-large">
                 <div className="container-large">
                     <FadeUp>
-                        <div className="section-label">Questions</div>
+                        <h2 className="section-label" style={{ margin: 0 }}>Frequently Asked Questions</h2>
                     </FadeUp>
                     <div className="faq-list-v2">
                         {faqs.map((faq, idx) => (

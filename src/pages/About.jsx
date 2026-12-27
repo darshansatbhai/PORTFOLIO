@@ -22,15 +22,14 @@ const FadeUp = ({ children, delay = 0, className = "" }) => {
 const marqueeItems = ['Flutter', 'React', 'Firebase', 'Node.js', 'Framer Motion', 'Dart', 'Riverpod', 'Vite', 'Django', 'Python', 'Prompt Engineering', 'AI Development'];
 
 const experience = [
-    { role: "Web Development & React", period: "2024 - Present", desc: "Creating modern web applications using React, Vite, Tailwind CSS, and Framer Motion with a focus on premium UI/UX and performance." },
-    { role: "Freelance & Projects", period: "2024 - Present", desc: "Working independently on diverse client projects, from e-commerce platforms to utility apps and IoT solutions like WinDeck." },
-    { role: "AI-Augmented Development", period: "2025 - Present", desc: "Leveraging LLMs like Gemini, GPT, and Claude to accelerate development workflows — building full-stack apps at 10x speed through intelligent prompt engineering." },
-    { role: "Flutter & Mobile Development", period: "2025 - Present", desc: "Building cross-platform mobile applications with Flutter, Dart, Riverpod, and Firebase — delivering production-ready apps like Tunify, SeizeFire, Lumina Fitness, and DailyDash." },
+    { role: "Mobile App Intern (Flutter) · Praxinfo", period: "May 2026 - Jun 2026", desc: "Summer internship at Praxinfo, Navrangpura, Ahmedabad. Built Flutter mobile screens, reusable widget trees and structured app architecture." },
+    { role: "Web Development Intern · Praxinfo", period: "Jun 2025 - Jul 2025", desc: "One-month summer training in web development at Praxinfo, Navrangpura, Ahmedabad. Built responsive HTML and CSS pages with weekly reviews." },
+    { role: "Freelance & Personal Projects", period: "2024 - Present", desc: "Building and shipping web and mobile apps end to end: Flutter apps like Echo Music, web tools like SpiddyWeb, and developer extensions like CodeDoctor and LazyReadme." }
 ];
 
 const education = [
-    { role: "Bachelor's Degree in Computer Science", period: "2021 - 2025", desc: "Focusing on software engineering, data structures, and full-stack development. Building a strong foundation in modern web technologies and AI integration." },
-    { role: "Higher Secondary Education", period: "2019 - 2021", desc: "Core subjects in Mathematics and Computer Science, developing an early passion for logic architecture and programming." }
+    { role: "B.Sc. Information Technology · Shreyarth University", period: "2024 - Present", desc: "Studying web design, programming fundamentals, C programming and databases while shipping real projects in Ahmedabad." },
+    { role: "HSC Science (GSEB) · Shree S.D. Vyas Sharda Shikshan Sankul", period: "2022 - 2024", desc: "Completed Class 12 Science in 2024 with 69.33% and Class 10 SSC in 2022 with 74.16%." }
 ];
 
 const About = () => {
@@ -57,7 +56,7 @@ const About = () => {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8, duration: 1 }}
                     >
-                        <p>I'm Darshan Satbhai — a Prompt Engineer & AI Specialist who leverages the power of LLMs to build high-performance web and mobile applications at 10x speed. I turn complex visions into digital reality through intelligent AI orchestration.</p>
+                        <p>I'm Darshan Satbhai — a Flutter and React developer from Ahmedabad, India, and a B.Sc. IT student at Shreyarth University. I build fast mobile and web apps with Firebase, clean Flutter interfaces and practical AI integrations. I've completed two internships at Praxinfo and shipped 10+ live projects.</p>
                         
                         <a
                             href="/Darshan_Fresher_Resume.pdf"

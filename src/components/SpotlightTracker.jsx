@@ -4,17 +4,29 @@ export function SpotlightTracker({ children }) {
   const trackerRef = useRef(null);
 
   useEffect(() => {
+    let raf = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    const apply = () => {
+      raf = 0;
+      const x = (lastX / window.innerWidth - 0.5) * 2;
+      const y = (lastY / window.innerHeight - 0.5) * 2;
+      document.documentElement.style.setProperty('--x', x.toFixed(3));
+      document.documentElement.style.setProperty('--y', y.toFixed(3));
+    };
+
     const handleMouseMove = (e) => {
-      // Calculate normalized mouse coordinates (-1 to 1)
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      
-      document.documentElement.style.setProperty('--x', x.toString());
-      document.documentElement.style.setProperty('--y', y.toString());
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!raf) raf = window.requestAnimationFrame(apply);
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, []);
 
   return (

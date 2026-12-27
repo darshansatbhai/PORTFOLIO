@@ -130,7 +130,7 @@ const Navbar = () => {
                             </a>
                             <div className="nb__socials">
                                 <a href="https://github.com/satbhai444" target="_blank" rel="noreferrer" className="interactive">GitHub</a>
-                                <a href="https://www.linkedin.com/in/darshan-satbhai-212600423?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer" className="interactive">LinkedIn</a>
+                                <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noreferrer" className="interactive">LinkedIn</a>
                                 <a href="https://www.instagram.com/darshaan_satbhai?igsh=c3BmMHdpY2Q4M2Ez" target="_blank" rel="noreferrer" className="interactive">Instagram</a>
                             </div>
                         </div>
