@@ -50,6 +50,12 @@ const NotFound = () => {
                         <Link to="/" className="notfound-btn interactive">
                             BACK TO HOME <ArrowUpRight size={18} />
                         </Link>
+
+                        <nav aria-label="Useful pages" className="notfound-links">
+                            <Link to="/projects" className="interactive">Projects</Link>
+                            <Link to="/about" className="interactive">About</Link>
+                            <Link to="/contact" className="interactive">Contact</Link>
+                        </nav>
                     </motion.div>
                 </div>
 

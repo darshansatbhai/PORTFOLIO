@@ -112,3 +112,25 @@
 .notfound-btn:hover svg {
     transform: translate(3px, -3px);
 }
+
+.notfound-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 1.6rem;
+    margin-top: 1.8rem;
+}
+
+.notfound-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.notfound-links a:hover {
+    color: var(--text-white);
+    border-color: rgba(255, 255, 255, 0.5);
+}

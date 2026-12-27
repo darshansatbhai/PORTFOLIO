@@ -293,7 +293,7 @@ const DynamicIsland = () => {
                                 <div className="di-actions">
                                     <a href="https://github.com/satbhai444" target="_blank" rel="noopener noreferrer" title="GitHub" className="social-btn github-btn"><FaGithub size={18} /></a>
                                     <a href="https://www.linkedin.com/in/darshan-satbhai-212600423" target="_blank" rel="noopener noreferrer" title="LinkedIn" className="social-btn linkedin-btn"><FaLinkedin size={18} /></a>
-                                    <a href="https://www.instagram.com/darshaan_satbhai?igsh=c3BmMHdpY2Q4M2Ez" target="_blank" rel="noreferrer" title="Instagram" className="social-btn instagram-btn"><InstagramIcon size={18} /></a>
+                                    <a href="https://www.instagram.com/itsokay.darshan/" target="_blank" rel="noreferrer" title="Instagram" className="social-btn instagram-btn"><InstagramIcon size={18} /></a>
                                 </div>
                             </div>
                         </motion.div>

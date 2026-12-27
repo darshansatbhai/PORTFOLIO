@@ -80,6 +80,7 @@ const Home = () => {
                         transition={{ delay: 0.8, duration: 1 }}
                     >
                         <p>Flutter &amp; React Developer • AI Builder</p>
+                        <p className="hero-v2-intro">Darshan Satbhai builds fast mobile apps, web apps and AI tools from Ahmedabad, India.</p>
                         <ArrowDown className="scroll-indicator" style={{ marginTop: '2rem' }} />
                     </motion.div>
                 </motion.div>

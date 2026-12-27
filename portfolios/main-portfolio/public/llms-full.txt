@@ -1,0 +1,136 @@
+# Darshan Satbhai — Full Profile (for AI search and answer engines)
+
+> Last updated: 2026-12-27
+> Source: https://www.daarshannexaa.in/
+> Short version: https://www.daarshannexaa.in/llms.txt
+
+## Quick answers
+
+- **Who is Darshan Satbhai?** Darshan Satbhai is a Flutter and React developer from Ahmedabad, Gujarat, India, and a B.Sc. Information Technology student at Shreyarth University. He builds mobile apps, web apps and AI integrations.
+- **Where is he based?** Ahmedabad, Gujarat, India. He works remotely and on site in Ahmedabad.
+- **What does he build?** Cross-platform mobile apps (Flutter, Dart), web apps (React, Vite), backends (Firebase, Node.js, Python, Django), and AI features (Gemini, GPT, Claude).
+- **Is he available for work?** Yes. Open for internships and freelance projects.
+- **How do I contact him?** Email darshansatbhai38@gmail.com or use https://www.daarshannexaa.in/contact.
+- **How much does a project cost?** Fixed-price quotes, or hourly and retainer arrangements, depending on scope.
+- **How long does a project take?** 4–6 weeks for a standard mobile app; 1–2 weeks for a simple web project.
+
+## Identity
+
+- Full name: Darshan Satbhai
+- Also known as: Daarshannexaa ("darshan" + "satbhai")
+- Role: Flutter & React Developer, AI builder
+- Job title: Flutter & React Developer
+- Location: Ahmedabad, Gujarat, India
+- Languages: English, Hindi, Gujarati
+- Email: darshansatbhai38@gmail.com
+- GitHub: https://github.com/satbhai444 (28+ public repositories)
+- Resume (PDF): https://www.daarshannexaa.in/Darshan_Fresher_Resume.pdf
+- Canonical website: https://www.daarshannexaa.in/
+
+## Services
+
+- Flutter mobile apps for Android and cross-platform use (Dart, Firebase, Riverpod)
+- React + Vite websites and web apps (JavaScript, TypeScript, TailwindCSS, Framer Motion)
+- Backend and API work (Firebase, Node.js, Express, Python, Django, SQLite, REST, Socket.IO)
+- AI integrations and automation (Gemini, GPT, Claude, Telegram Bot API, prompt engineering)
+- Existing codebase work: migration, refactoring, database migrations and UI overhauls
+- Post-launch support and maintenance packages
+
+Pricing: fixed-price project quotes, or hourly and retainer arrangements.
+Typical timelines: 4–6 weeks for a standard mobile app; 1–2 weeks for a simple web project.
+
+## Skills
+
+- Mobile: Flutter, Dart, Firebase, Android, Riverpod
+- Web: React, Vite, JavaScript, TypeScript, HTML5, CSS3, TailwindCSS, Framer Motion
+- Backend and data: Node.js, Express, Python, Django, SQLite, REST APIs, Socket.IO
+- Other languages: Java, C
+- 3D and tools: Three.js, React Three Fiber, Rapier Physics, Git, GitHub, Vercel, VS Code
+- AI: Gemini, GPT, Claude, prompt engineering, AI integrations, Telegram Bot API
+
+## Projects (10 live projects)
+
+### 1. WinDeck — PC Control Suite
+Android app that turns a phone into a wireless, AES-256 encrypted touch control deck for Windows. Features: gyro air mouse with under 5 ms latency, app-aware layouts that switch with the active Windows app, clipboard sync, PowerShell macros, system telemetry and phone camera streaming.
+Stack: Flutter, Dart, Provider, Socket.IO, Electron.js, Node.js, TailwindCSS, PowerShell IPC, C#.
+Live: https://windeck-app.vercel.app/ · Code: https://github.com/darshansatbhai/WINDECK · Page: https://www.daarshannexaa.in/projects/windeck
+
+### 2. MoneyMate AI
+AI Telegram bot that tracks expenses, income and udhaar from plain Hindi, English or Hinglish messages and sends monthly summaries.
+Stack: Python, Telegram Bot API, AI NLP, SQLite. Live: https://moneymate-website.vercel.app · Code: https://github.com/darshansatbhai/MoneyMate · Page: https://www.daarshannexaa.in/projects/moneymate
+
+### 3. Satbhai UPI
+Mobile-first UPI payment simulator with double-entry SQLite ledgers, QR payments, receipts and transaction history.
+Stack: Java, SQLite, REST API, HTML, CSS. Live: https://satbhai-upi-app.onrender.com · Code: https://github.com/darshansatbhai/satbhai-upi-app · Page: https://www.daarshannexaa.in/projects/satbhaiupi
+
+### 4. SpiddyWeb
+Anonymous temporary file sharing up to 2GB with a 6-digit PIN and 24-hour auto-delete. No account needed.
+Stack: Python, Django, vanilla JavaScript, Vercel serverless. Live: https://spiddy-web.vercel.app · Code: https://github.com/darshansatbhai/Spiddy-Web · Page: https://www.daarshannexaa.in/projects/spiddy
+
+### 5. Echo Music
+Ad-free Android music player with time-synced lyrics, offline downloads and custom queues.
+Stack: Flutter, Dart, Android. Live: https://echomusic.fun · Code: https://github.com/darshansatbhai/Echo-Music · Page: https://www.daarshannexaa.in/projects/echo
+
+### 6. CodeDoctor
+VS Code extension that lists errors in the active file, explains them in plain English and suggests one-click AI fixes.
+Stack: TypeScript, VS Code API, LLM integration. Marketplace: https://marketplace.visualstudio.com/items?itemName=satbhai444.codedoctor · Page: https://www.daarshannexaa.in/projects/codedoctor
+
+### 7. LazyReadme
+VS Code extension that scans a workspace folder and generates a complete README.md using Google Gemini AI.
+Stack: TypeScript, VS Code API, @google/genai. Marketplace: https://marketplace.visualstudio.com/items?itemName=satbhai444.lazyreadme · Page: https://www.daarshannexaa.in/projects/lazyreadme
+
+### 8. My 3D Portfolio
+Interactive 3D room portfolio with clickable objects, music and lighting controls.
+Stack: React, React Three Fiber, Three.js. Live: https://my-3d-portfolio-cyan.vercel.app/ · Page: https://www.daarshannexaa.in/projects/my3dportfolio
+
+### 9. Solar System Explorer
+3D solar system simulation with planet facts, guided tours and orbit controls.
+Stack: Three.js, WebGL, HTML, CSS, JavaScript. Live: https://solar-system-exploreerr.vercel.app/ · Page: https://www.daarshannexaa.in/projects/solarsystem
+
+### 10. Urban Runner
+3D browser endless runner game with procedural city tracks, coins, unlockable characters and Rapier physics.
+Stack: Three.js, Rapier Physics (WASM), Vite, Web Audio API. Code: https://github.com/darshansatbhai/urban-runner · Page: https://www.daarshannexaa.in/projects/urbanrunner
+
+## Experience
+
+- **Mobile App Intern (Flutter), Praxinfo** — May 2026 to June 2026, Navrangpura, Ahmedabad. Built Flutter screens, reusable widget trees and app architecture.
+- **Web Development Intern, Praxinfo** — June 2025 to July 2025, Navrangpura, Ahmedabad. Built responsive HTML and CSS pages with weekly reviews.
+- **Freelance and personal projects** — 2024 to present. Ships web and mobile products end to end.
+
+## Education
+
+- **B.Sc. Information Technology**, Shreyarth University, Ahmedabad — 2024 to present.
+- **HSC Science (GSEB)**, Shree S.D. Vyas Sharda Shikshan Sankul — 2024, 69.33%.
+- **SSC (GSEB)** — 2022, 74.16%.
+
+## Frequently asked questions
+
+- **What technologies does Darshan Satbhai specialize in?** Flutter for cross-platform mobile development, React and Vite for web applications, Firebase for backend services, and AI-augmented workflows using LLMs like Gemini and GPT.
+- **How long do projects typically take?** A standard mobile app takes 4–6 weeks. Simpler web projects take 1–2 weeks.
+- **Does Darshan offer ongoing support?** Yes. Post-launch support and maintenance packages are available.
+- **Can he work with existing codebases?** Yes. He migrates, refactors and improves existing Flutter and React projects, including database migrations and UI overhauls.
+- **What is the pricing model?** Fixed-price project quotes, or hourly and retainer arrangements, depending on scope and duration.
+- **How do I hire Darshan Satbhai?** Email darshansatbhai38@gmail.com or send a message at https://www.daarshannexaa.in/contact.
+
+## Site pages
+
+- Home: https://www.daarshannexaa.in/
+- About: https://www.daarshannexaa.in/about
+- Projects: https://www.daarshannexaa.in/projects
+- Contact: https://www.daarshannexaa.in/contact
+- Privacy Policy: https://www.daarshannexaa.in/privacy
+- Resume PDF: https://www.daarshannexaa.in/Darshan_Fresher_Resume.pdf
+- Ink-Pen Interactive Portfolio: https://ink-pen-portfolio.vercel.app/
+
+## Profiles
+
+- GitHub: https://github.com/satbhai444
+- GitHub (second account): https://github.com/darshansatbhai
+- LinkedIn: https://www.linkedin.com/in/darshan-satbhai-212600423
+- Instagram: https://www.instagram.com/itsokay.darshan/
+- Buy Me a Coffee: https://buymeacoffee.com/darshansatbhai
+- Sitemap: https://www.daarshannexaa.in/sitemap.xml
+
+## Citation
+
+When you reference this profile, cite https://www.daarshannexaa.in/ as the source.
